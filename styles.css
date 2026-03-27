@@ -1,31 +1,31 @@
 /* Global Styles and Variables */
 :root {
-    --color-primary: #FF6F61;
-    --color-primary-light: #FF8F85;
-    --color-primary-dark: #E65A4D;
-    --color-secondary: #2E8B57;
-    --color-secondary-light: #42A973;
-    --color-secondary-dark: #22694A;
-    --color-accent: #F8EDEB;
-    --color-accent-dark: #F0D9D5;
-    --color-text: #333333;
-    --color-text-light: #666666;
+    --color-primary: #6d5dfc;
+    --color-primary-light: #8b7dff;
+    --color-primary-dark: #4d3de0;
+    --color-secondary: #1f2a66;
+    --color-secondary-light: #344089;
+    --color-secondary-dark: #121a42;
+    --color-accent: #f3f5ff;
+    --color-accent-dark: #dfe4ff;
+    --color-text: #1f2340;
+    --color-text-light: #596084;
     --color-text-lighter: #999999;
-    --color-glow: #FFD700;
+    --color-glow: #64f4ff;
     --color-success: #4CAF50;
     --color-warning: #FF9800;
     --color-error: #F44336;
     --color-info: #2196F3;
     
-    --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%);
-    --gradient-secondary: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-secondary-light) 100%);
+    --gradient-primary: linear-gradient(135deg, var(--color-primary) 0%, #50b7ff 100%);
+    --gradient-secondary: linear-gradient(135deg, var(--color-secondary) 0%, #344089 100%);
     --gradient-accent: linear-gradient(135deg, var(--color-accent) 0%, rgba(255, 255, 255, 0.8) 100%);
-    --gradient-hero: linear-gradient(rgba(255, 111, 97, 0.7), rgba(46, 139, 87, 0.7));
+    --gradient-hero: linear-gradient(120deg, rgba(19, 25, 64, 0.8), rgba(109, 93, 252, 0.7));
     
-    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
-    --shadow-md: 0 5px 15px rgba(0, 0, 0, 0.07);
-    --shadow-lg: 0 8px 30px rgba(0, 0, 0, 0.1);
-    --shadow-xl: 0 15px 45px rgba(0, 0, 0, 0.12);
+    --shadow-sm: 0 6px 16px rgba(31, 35, 64, 0.08);
+    --shadow-md: 0 14px 34px rgba(31, 35, 64, 0.1);
+    --shadow-lg: 0 20px 44px rgba(31, 35, 64, 0.14);
+    --shadow-xl: 0 28px 62px rgba(31, 35, 64, 0.18);
     
     --border-radius-sm: 8px;
     --border-radius-md: 12px;
@@ -61,7 +61,10 @@ body {
     line-height: 1.6;
     font-size: 1.6rem;
     overflow-x: hidden;
-    background-color: #FFFFFF;
+    background:
+        radial-gradient(circle at 10% 10%, rgba(109, 93, 252, 0.08), transparent 35%),
+        radial-gradient(circle at 90% 5%, rgba(80, 183, 255, 0.09), transparent 30%),
+        #ffffff;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -352,8 +355,8 @@ input, select, textarea {
     top: 0;
     width: 100%;
     z-index: 1000;
-    background: rgba(255, 111, 97, 0.95);
-    backdrop-filter: blur(10px);
+    background: rgba(19, 25, 64, 0.74);
+    backdrop-filter: blur(14px);
     padding: 0;
     box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
     transition: all 0.3s ease;
@@ -361,7 +364,7 @@ input, select, textarea {
 }
 
 .header.scrolled {
-    background: rgba(255, 111, 97, 0.98);
+    background: rgba(19, 25, 64, 0.9);
     box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
     height: calc(var(--header-height) - 10px);
 }
@@ -381,7 +384,7 @@ input, select, textarea {
     font-size: 3.2rem;
     color: white;
     text-decoration: none;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    text-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
     transition: transform 0.3s ease;
     z-index: 10;
 }
@@ -415,7 +418,7 @@ input, select, textarea {
     left: 50%;
     width: 0;
     height: 2px;
-    background: var(--color-glow);
+    background: linear-gradient(90deg, #ffffff, var(--color-glow));
     transition: all 0.3s ease;
     transform: translateX(-50%);
 }
@@ -432,8 +435,8 @@ input, select, textarea {
 }
 
 .signup-btn {
-    background: white;
-    color: var(--color-primary);
+    background: var(--gradient-primary);
+    color: white;
     padding: 0.8rem 1.8rem;
     border-radius: var(--border-radius-xl);
     font-weight: 600;
@@ -442,8 +445,7 @@ input, select, textarea {
 }
 
 .signup-btn:hover {
-    background: var(--color-glow);
-    color: var(--color-primary);
+    color: white;
     transform: translateY(-2px);
     box-shadow: var(--shadow-lg);
 }
@@ -487,7 +489,7 @@ input, select, textarea {
     min-height: 600px;
     position: relative;
     background: var(--gradient-hero),
-                url('https://source.unsplash.com/random/1920x1080/?couple-silhouette');
+                url('https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=1920&q=80');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -513,6 +515,28 @@ input, select, textarea {
     max-width: 80rem;
     z-index: 2;
     animation: fadeInUp 0.8s ease-out;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.24);
+    box-shadow: var(--shadow-xl);
+    backdrop-filter: blur(10px);
+    border-radius: 2.4rem;
+    padding: 3.2rem;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: 1.3rem;
+    letter-spacing: 0.08em;
+    font-weight: 600;
+    color: #e8f2ff;
+    background: rgba(255, 255, 255, 0.16);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 99px;
+    padding: 0.8rem 1.6rem;
+    margin-bottom: 1.8rem;
+    text-transform: uppercase;
 }
 
 .hero-content h1 {
@@ -555,8 +579,8 @@ input, select, textarea {
 }
 
 .cta-button.secondary {
-    background: transparent;
-    border: 2px solid white;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.6);
 }
 
 .cta-button.primary:hover {
@@ -703,7 +727,7 @@ input, select, textarea {
 /* Matches Section */
 .matches-section {
     padding: 8rem 0;
-    background: white;
+    background: linear-gradient(180deg, rgba(239, 243, 255, 0.55), #ffffff);
 }
 
 .discovery-tabs {
@@ -844,7 +868,7 @@ input, select, textarea {
 }
 
 .profile-card {
-    background: white;
+    background: rgba(255, 255, 255, 0.92);
     border-radius: var(--border-radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-md);
@@ -853,7 +877,8 @@ input, select, textarea {
     display: flex;
     flex-direction: column;
     height: 100%;
-    border: 1px solid #f0f0f0;
+    border: 1px solid #edf1ff;
+    backdrop-filter: blur(8px);
 }
 
 .profile-card:hover {
